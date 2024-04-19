@@ -1,4 +1,4 @@
-* Project Idea
+# * Project Idea
 * Parts List
 * Schematic and Connection Guide
 * Source Code

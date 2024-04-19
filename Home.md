@@ -39,4 +39,5 @@ Weather can be uncertain.
 
 ## Future Ideas for Improvement
 * Additional indicators for snow and other weather patterns for more robustness.
+* More Bluetooth controls for the alert station.
 

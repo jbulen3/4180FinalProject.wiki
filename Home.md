@@ -1,5 +1,5 @@
 # Weather System Alert Station
-Team Members: Ash Bennett, Jeffrey Bulen, Chris  Fitzpatrick, Michael Harrington 
+Team Members: Ash Bennett, Jeffrey Bulen, Chris Fitzpatrick, Michael Harrington 
 
 Section: B
 

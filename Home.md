@@ -10,7 +10,7 @@ Watch the video for our presentation: (insert link)
 
 (insert image of our project)
 
-##### Table of Contents  
+# Table of Contents  
 [Project-Idea](#project-idea)
 
 [Parts-List](#parts-list)    
@@ -26,7 +26,7 @@ Watch the video for our presentation: (insert link)
 <d name="source-code"/>
 <e name="future-ideas-for-improvement"/>
 ## Project Idea
-
+Weather can be uncertain. 
 
 ## Parts List
 

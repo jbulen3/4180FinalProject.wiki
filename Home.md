@@ -28,9 +28,28 @@ Watch the video for our presentation: (insert link)
 ## Project Idea and Implementation
 Weather can be uncertain. Knowing the environmental conditions around can tell us how to prepare for hazardous conditions, and that is what this project set out to achieve. 
 
-Our idea for the ECE 4180 (Spring 2024) Final Project was to make a Weather System Alert Station that reads in temperature and humidity and alerts the user to worrisome conditions. It is 
+Our idea for the ECE 4180 (Spring 2024) Final Project was to make a Weather System Alert Station that reads in temperature and humidity and alerts the user to worrisome conditions. It is controlled by a microcontroller and uses threads with a semaphore to complete its operations. When the temperature and humidity sensors read in information, the LCD displays different suggestions on how a user can handle the elements. A microphone is used to pick up loud audio that would be similar to thunder from hazardous storms, and it prompts the user to go inside and plays an audio from a speaker to draw the users attention. The device is able to be active or paused using Bluetooth, and the station plays an audio from a speaker when it is active or paused. The microcontroller is connected to ethernet and is able to output to a web server for data output as well on a larger scale. Additionally, when the user is near the Weather System Alert Station, a sonar will detect their presence and turn on a motor with an umbrella to acknowledge the user.
+
+Each of these features allow for the weather station to act in a way that creates a unique user experience while creating the function of our Weather System Alert Station.
+
+(insert block diagram)
 
 ## Parts List
+Electronics:
+* 1 Mbed LPC1768: 
+* 1 LCD Display (uLCD-144G2):
+* 1 I2C Humidity and Temperature Sensor (Si7021):
+* 1 Speaker:
+* 1 Servo:
+* 1 Ultrasonic Sensor:
+* 1 Ethernet Interface:
+* 1 Power Supply:
+* Jumper Wires
+* 1-2 Breadboards:
+
+Non-electronics:
+* 1 Tiny Umbrella:
+* A Curious Mind
 
 
 ## Schematic and Connection Guide

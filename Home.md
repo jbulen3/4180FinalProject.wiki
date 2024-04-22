@@ -38,7 +38,8 @@ Our idea for the ECE 4180 (Spring 2024) Final Project was to make a Weather Syst
 
 ## Source Code
 Code from 4/21/2024 at 10:50 pm
-`#include "mbed.h"
+```c
+#include "mbed.h"
 #include "rtos.h"
 #include "SDFileSystem.h"
 #include "uLCD_4DGL.h"
@@ -434,7 +435,7 @@ int main()
         Thread::wait(500);
     }
 }
-`
+```
 
 ## Future Ideas for Improvement
 * Additional indicators for snow and other weather patterns for more robustness.

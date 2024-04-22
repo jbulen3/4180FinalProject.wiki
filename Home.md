@@ -41,7 +41,7 @@ Electronics:
 * 1 I2C Humidity and Temperature Sensor (Si7021):
 * 1 Speaker:
 * 1 Servo:
-* 1 Ultrasonic Sensor:
+* 1 HC-SR04 Sonar Sensor:
 * 1 Ethernet Interface:
 * 1 Power Supply:
 * Jumper Wires

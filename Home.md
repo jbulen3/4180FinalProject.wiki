@@ -58,6 +58,13 @@ Non-electronics:
 
 ![4180Schematic drawio](https://github.com/jbulen3/4180FinalProject/assets/117386228/a98e92e0-993a-49af-a3a2-18a24e917f8b)
 
+Connection Table:
+
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+
 
 ## Source Code
 Code from 4/21/2024 at 10:50 pm

@@ -32,6 +32,7 @@ Our idea for the ECE 4180 (Spring 2024) Final Project was to make a Weather Syst
 
 Each of these features allow for the weather station to act in a way that creates a unique user experience while creating the function of our Weather System Alert Station.
 
+
 (insert block diagram)
 
 ## Parts List
@@ -52,8 +53,15 @@ Non-electronics:
 * 1 Tiny Umbrella:
 * A Curious Mind
 
-
 ## Schematic and Connection Guide
+Device Setup:
+
+(insert image of webpage output reading)
+
+(insert image of full project)
+
+(insert image of LCD)
+
 (remove before finalized: Draw.io link for diagram work - https://drive.google.com/file/d/1dcWIGpflt7vH-qGVqUl4GURK-Xl1aqAE/view?usp=sharing)
 
 ![4180Schematic drawio](https://github.com/jbulen3/4180FinalProject/assets/117386228/a98e92e0-993a-49af-a3a2-18a24e917f8b)
@@ -82,6 +90,17 @@ Connection Table:
 | _**VU **_(5V) | _**Vin**_ | | | Vin (3.3-16V) | Vcc | | _**idk is it here Vin**_ | |
 | _**Vout **_| | +5V | | | | | | |
 | **_5V _**| | +5V | | | | 5V | | |
+| LED1  | | | | | Sonar Indicator | | | |
+| LED3  | Microphone Indicator | | | | | | | |
+| LED4  | | | | On/Off Status | | | | | 
+
+*LED 2 is used to show if the Mbed is running properly by flashing every half second.
+
+On/Off Status: Used with the Bluetooth module to indicate whether the Mbed has been active or paused by Bluetooth. On if active, off if paused.
+
+Microphone Indicator: Used to indicate Microphone inputs to determine noise level for thunder. Output varies by microphone but the brighter the LED, the louder the sound input.
+
+Sonar Indicator: Used to indicate whether a user is near the System using Sonar. On if yes, off if no.
 
 
 ## Source Code

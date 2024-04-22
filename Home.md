@@ -60,10 +60,27 @@ Non-electronics:
 
 Connection Table:
 
-| First Header  | Second Header |
-| ------------- | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
+| Mbed  | Microphone | Servo | DACout (Speaker) | Bluetooth | _**Sonar **_| LCD | Si7021 (Temp. Sensor) | Ethernet |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |------------- |
+| p6  | | | | | | | | |
+| p7  | | | | | | | | |
+| p9  | | | | | | | | |
+| p10  | | | | | | | | |
+| p13  | | | | | | | | |
+| p14  | | | | | | | | |
+| p15  | | | | | | | | |
+| p16  | | | | | | | | |
+| **_p18_** p25??? | | | | | | | | |
+| p21  | | | | | | | | |
+| p27  | | | | | | | | |
+| p28  | | | | | | | | |
+| TD+  | | | | | | | | |
+| TD-  | | | | | | | | |
+| RD+  | | | | | | | | |
+| RD-  | | | | | | | | |
+| Gnd  | | | | | | | | |
+| VU | | | | | | | | |
+
 
 
 ## Source Code

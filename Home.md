@@ -20,7 +20,7 @@ Watch the video for our presentation: (insert link)
 [Source-Code](#source-code)
 
 [Future-Ideas-for-Improvement](#future-ideas-for-improvement)
-<a name="project-idea"/>
+<a name="project-idea-and-implementation"/>
 <b name="parts-list"/>
 <c name="schematic-and-connection-guide"/>
 <d name="source-code"/>

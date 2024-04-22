@@ -11,7 +11,7 @@ Watch the video for our presentation: (insert link)
 (insert image of our project)
 
 # Table of Contents  
-[Project-Idea](#project-idea)
+[Project-Idea-and-Implementation](#project-idea-and-implementation)
 
 [Parts-List](#parts-list)    
 
@@ -25,7 +25,7 @@ Watch the video for our presentation: (insert link)
 <c name="schematic-and-connection-guide"/>
 <d name="source-code"/>
 <e name="future-ideas-for-improvement"/>
-## Project Idea
+## Project Idea and Implementation
 Weather can be uncertain. 
 
 ## Parts List

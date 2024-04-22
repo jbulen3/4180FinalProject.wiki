@@ -26,7 +26,9 @@ Watch the video for our presentation: (insert link)
 <d name="source-code"/>
 <e name="future-ideas-for-improvement"/>
 ## Project Idea and Implementation
-Weather can be uncertain. 
+Weather can be uncertain. Knowing the environmental conditions around can tell us how to prepare for hazardous conditions, and that is what this project set out to achieve. 
+
+Our idea for the ECE 4180 (Spring 2024) Final Project was to make a Weather System Alert Station that reads in temperature and humidity and alerts the user to worrisome conditions. It is 
 
 ## Parts List
 

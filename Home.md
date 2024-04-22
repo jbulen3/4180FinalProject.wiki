@@ -35,7 +35,7 @@ Each of these features allow for the weather station to act in a way that create
 (insert block diagram)
 
 ## Parts List
-Electronics:
+Electronics: _**(insert links)**_
 * 1 Mbed LPC1768: 
 * 1 LCD Display (uLCD-144G2):
 * 1 I2C Humidity and Temperature Sensor (Si7021):

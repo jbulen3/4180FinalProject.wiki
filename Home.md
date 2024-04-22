@@ -60,27 +60,28 @@ Non-electronics:
 
 Connection Table:
 
-| Mbed  | Microphone | Servo | DACout (Speaker) | Bluetooth | _**Sonar **_| LCD | Si7021 (Temp. Sensor) | Ethernet |
+| Mbed  | Microphone | Servo | DACout (Speaker) | Bluetooth | _**Sonar (HC-SR04)**_| LCD | _**Si7021 (Temp. Sensor)**_ | Ethernet |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |------------- |
-| p6  | | | | | | | | |
-| p7  | | | | | | | | |
-| p9  | | | | | | | | |
-| p10  | | | | | | | | |
-| p13  | | | | | | | | |
-| p14  | | | | | | | | |
-| p15  | | | | | | | | |
-| p16  | | | | | | | | |
-| **_p18_** p25??? | | | | | | | | |
-| p21  | | | | | | | | |
-| p27  | | | | | | | | |
-| p28  | | | | | | | | |
-| TD+  | | | | | | | | |
-| TD-  | | | | | | | | |
-| RD+  | | | | | | | | |
-| RD-  | | | | | | | | |
-| Gnd  | | | | | | | | |
-| VU | | | | | | | | |
-
+| p6  | | | | | trig | | | |
+| p7  | | | | | echo | | | |
+| p9  | | | | | | | sda | |
+| p10  | | | | | | | scl | |
+| p13  | | | | | | RX | | |
+| p14  | | | | | | TX | | |
+| p15  | | | | | | Reset | | |
+| p16  | DC | | | | | | | |
+| p18 | | | Speaker '+' | | | | | |
+| p21  | | Pwn Signal Input | | | | | | |
+| p27  | | | | TXO | | | | |
+| p28  | | | | RXI | | | | |
+| TD+  | | | | | | | | p1 |
+| TD-  | | | | | | | | p2 |
+| RD+  | | | | | | | | p7 |
+| RD-  | | | | | | | | p8 | 
+| Gnd  | gnd | gnd | Speaker '-' | gnd, CTS | gnd | gnd | gnd | |
+| _**VU **_(5V) | _**Vin**_ | | | Vin (3.3-16V) | Vcc | | _**idk is it here Vin**_ | |
+| _**Vout **_| | +5V | | | | | | |
+| **_5V _**| | +5V | | | | 5V | | |
 
 
 ## Source Code

@@ -11,13 +11,13 @@ Watch the video for our presentation: (insert link)
 (insert image of our project)
 
 # Table of Contents  
-[Project-Idea-and-Implementation](#project-idea-and-implementation)
+[Project Idea and Implementation](#project-idea-and-implementation)
 
-[Parts-List](#parts-list)    
+[Parts List](#parts-list)    
 
-[Schematic-and-Connection-Guide](#schematic-and-connection-guide)
+[Schematic and Connection Guide](#schematic-and-connection-guide)
 
-[Source-Code](#source-code)
+[Source Code](#source-code)
 
 [Future-Ideas-for-Improvement](#future-ideas-for-improvement)
 <a name="project-idea-and-implementation"/>

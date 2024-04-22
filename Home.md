@@ -37,7 +37,404 @@ Our idea for the ECE 4180 (Spring 2024) Final Project was to make a Weather Syst
 
 
 ## Source Code
+Code from 4/21/2024 at 10:50 pm
+`#include "mbed.h"
+#include "rtos.h"
+#include "SDFileSystem.h"
+#include "uLCD_4DGL.h"
+#include "Si7021.h"
+#include <stdio.h>
+#include "Servo.h"
+#include "wave_player.h"
+#include "SongPlayer.h"
+#include "ultrasonic.h"
+#include "EthernetInterface.h"
 
+class microphone
+{
+public :
+    microphone(PinName pin);
+    float read();
+    operator float ();
+private :
+    AnalogIn _pin;
+};
+microphone::microphone (PinName pin):
+    _pin(pin)
+{
+}
+float microphone::read()
+{
+    return _pin.read();
+}
+inline microphone::operator float ()
+{
+    return _pin.read();
+}
+
+microphone mymicrophone(p16);
+
+Servo myservo(p21);
+
+AnalogOut DACout(p18);
+
+wave_player waver(&DACout);
+
+Serial bluemod(p28,p27);
+
+volatile int globalDistance = 0;
+volatile int temp = 0;
+volatile int humidity = 0;
+
+void dist(int distance)
+{
+    //put code here to execute when the distance has changed
+    distance *= 0.00328084;
+    // printf("Distance %d ft\r\n", distance);
+}
+
+ultrasonic mu(p6, p7, .1, 1, &dist);    //Set the trigger pin to D8 and the echo pin to D9
+                                        //have updates every .1 seconds and a timeout after 1
+                                        //second, and call dist when the distance changes
+
+Si7021 temp_sensor(p9, p10);
+
+uLCD_4DGL LCD(p13,p14,p15);
+
+Semaphore lcd_s(1); //used to be (2)
+
+// AnalogIn photocell(p20);
+DigitalOut led4(LED4);
+DigitalOut led1(LED1);
+DigitalOut led3(LED3);
+DigitalOut led2(LED2);
+
+Serial USB(USBTX,USBRX);
+volatile bool song_start = true;
+volatile int on_off_status = 1;
+
+volatile float thunder = 0.0;
+
+void lcd_2(void const *args) {
+    // int i = 0;
+
+    // while (true) {
+    //     lcd_s.wait();
+    //     LCD.locate(0,15);
+    //     LCD.printf("%d", i);
+    //     lcd_s.release();
+
+    //     i++;
+    //     Thread::wait(1000);
+    // }
+    
+    // assuming everything is in Celsius and humidity is a scale from 0-100
+    
+    while (1) {
+        while(!on_off_status) Thread::yield();
+        lcd_s.wait();
+        LCD.cls();
+        LCD.locate(0,5);
+        LCD.printf("thunder: %f \n\r",thunder);
+        LCD.locate(0,10);
+        LCD.set_font(FONT_8X12);
+        LCD.text_mode(OPAQUE);
+        if (thunder >= 1.5) {
+            LCD.printf(" GO INSIDE!");
+            float note2[6] = {329.63, 196.00, 329.63, 196.00, 329.63, 20.0};
+            float delay2[6] = {.2, .2,.2, .4, .4, .2};
+            
+            // loops forever while song continues to play to end using interrupts
+            float end_note2[1] = {0};
+            float end_delay2[1] = {0};
+            song_start = true;
+            while (song_start) {
+                SongPlayer mySpeaker(p26);
+                // Start song and return once playing starts
+                mySpeaker.PlaySong(note2,delay2);
+                song_start = false;
+                Thread::wait(1000);
+                mySpeaker.PlaySong(end_note2, end_delay2);
+                
+                Thread::wait(1000);
+            }
+        } else if (temp > 25 && humidity > 75) {
+            LCD.printf(" Dress Light and apply antipersperant!");
+        } else if (temp > 25 && humidity < 25) {
+            LCD.printf(" Dress Light and apply chapstick!");
+        } else if (temp > 25) {
+            LCD.printf(" Dress Light!");
+        } else if (temp < 10 && humidity > 75) {
+            LCD.printf(" Put on a jacket and apply antipersperant!");
+        } else if (temp < 10 && humidity < 25) {
+            LCD.printf(" Put on a jacket and apply chapstick!");
+        } else if (temp < 10) {
+            LCD.printf(" Put on a jacket!");
+        }
+        lcd_s.release();
+        Thread::wait(1000);
+    }
+}
+
+void on_off_indicator(void const *args) {
+    while (true) {
+        led4 = on_off_status;
+        Thread::wait(1000);
+    }
+}
+
+void mic_method(void const *args) {
+    float sample;
+    float average = 0.67/3.3;//initial DC bias level
+    while(1) {
+        while(!on_off_status) Thread::yield();
+        //read in sample value
+        sample = mymicrophone;
+        //subtract 0.67V DC bias - but it varies quite a bit after loud or long sounds
+        average = 0.9999*average + 0.0001*sample;//try to slowly auto adjust the DC bias level
+        thunder = int(abs((sample - average)*300.0));
+        led3 = thunder;
+        // lcd_s.wait();
+        // LCD.cls();
+        // LCD.locate(3,10);
+        // LCD.set_font(FONT_8X12);
+        // LCD.text_mode(OPAQUE);
+        
+        // LCD.printf("thunder: %f \n\r",thunder);
+        // lcd_s.release();
+        Thread::wait((1.0/8000.0)*1000.0);
+    }
+}
+
+void bluetooth_on_off(void const *args) {
+    // thread loop
+    char bnum;
+    char bhit;
+    bool song_start = true;
+    while(true) {
+        Thread::wait(200);
+        while(!bluemod.readable()) Thread::yield();
+            lcd_s.wait();
+            //USB.baud(9600); //maybe?
+            if (bluemod.getc()=='!'){
+                if(bluemod.getc()=='B'){
+                    bnum = bluemod.getc();
+                    bhit = bluemod.getc();
+                    //USB.putc(bluemod.getc());
+                    switch(bnum){
+                        case '5': //up arrow
+                            if(bhit == '1'){
+                                on_off_status = 1;
+                                USB.putc('1');
+                                float note[6] = {196.00, 261.63, 293.66, 329.63, 329.63, 20.0};
+                                float delay[6] = {.2, .2,.2, .4, .4, .2};
+                                // float note[1] = {20.0};
+                                // float delay[1] = {1.0};
+                                // loops forever while song continues to play to end using interrupts
+                                float end_note[1] = {0};
+                                float end_delay[1] = {0};
+                                song_start = true;
+                                while (song_start) {
+                                    SongPlayer mySpeaker(p26);
+                                    // Start song and return once playing starts
+                                    mySpeaker.PlaySong(note,delay);
+                                    song_start = false;
+                                    Thread::wait(1000);
+                                    mySpeaker.PlaySong(end_note, end_delay);
+                                    
+                                    Thread::wait(1000);
+                                }
+                            }
+                            break;
+                        case '6': //down arrow
+                            if(bhit == '1'){
+                                on_off_status = 0;
+                                USB.putc('0');
+                                
+                                float note2[6] = {329.63, 329.63, 293.66, 261.63, 196.00, 20.0};
+                                float delay2[6] = {.2, .2,.2, .4, .4, .2};
+                                
+                                // loops forever while song continues to play to end using interrupts
+                                float end_note2[1] = {0};
+                                float end_delay2[1] = {0};
+                                song_start = true;
+                                while (song_start) {
+                                    SongPlayer mySpeaker(p26);
+                                    // Start song and return once playing starts
+                                    mySpeaker.PlaySong(note2,delay2);
+                                    song_start = false;
+                                    Thread::wait(1000);
+                                    mySpeaker.PlaySong(end_note2, end_delay2);
+                                    
+                                    Thread::wait(1000);
+                                }
+                            }
+                            break;  
+                        default:
+                            break;
+                    }
+                }
+            }
+            lcd_s.release();
+            Thread::wait(200);
+    }
+}
+
+void run_web_server(void const *args) {
+    EthernetInterface net;
+    const int HTTP_PORT = 80;
+
+    // Show MAC address for secure networks
+    char mac[6];
+    mbed_mac_address(mac);
+    printf("MAC address = %02x:%02x:%02x:%02x:%02x:%02x\n", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+
+    // Setup network connection
+    printf("Setting up network connection...\n");
+    net.init();
+    int status = net.connect();
+    if (status != 0) {
+        while (true) {
+            // led1 = !led1;
+            Thread::wait(250);
+        }
+    } else {
+        printf("IP address = %s\n", net.getIPAddress());
+        // led1 = 1;
+    }
+
+    // Start TCP web server
+    TCPSocketServer server;
+    server.bind(HTTP_PORT);
+    server.listen();
+
+    // Serve connections
+    while (true) {
+        printf("Wait for new connection...\n");
+        TCPSocketConnection client;
+        server.accept(client);
+        client.set_blocking(false, 1500); // Timeout after 1.5s
+        printf("Connection from: %s\n", client.get_address());
+        char buffer[1024];
+
+        while (true) {
+            int n = client.receive(buffer, sizeof(buffer));
+            if (n <= 0) {
+                break;
+            }
+
+            // Terminate received message            
+            buffer[n] = '\0';
+
+            // Formulate response
+            // static char* html = ;
+            static char* respIndex = "HTTP/1.1 200 OK\nConnection: keep-alive\nAccess-Control-Allow-Origin: *\nAccess-Control-Allow-Methods: GET\nAccess-Control-Allow-Headers:accept, content-type\nContent-Length: 15\nContent-Type: text/html; charset=utf-8\n\n<h1>Hello!</h1>\n";
+            static char* respNotFound = "HTTP/1.1 404 Not Found\r\nConnection: keep-alive\r\n\r\n";
+
+            // If 'GET / ', send HTML. Otherwise send 404 error
+            char* respMsg;
+            if (strstr(buffer, "GET /") != NULL) {
+                respMsg = respIndex;
+            } else {
+                respMsg = respNotFound;
+            }
+
+            int sentN = client.send_all(respMsg, strlen(respMsg));
+            printf("Sent response: %s", respMsg);
+            if (sentN <= 0) {
+                break;
+            }
+        }
+        client.close();
+        printf("Connection Closed\n");
+    }
+}
+
+void sonar(void const *args) {
+    while(1)
+    {
+        //while(!on_off_status) Thread::yield();
+        lcd_s.wait();
+        mu.startUpdates();//start measuring the distance
+        lcd_s.release();
+        //Do something else here
+        mu.checkDistance();     //call checkDistance() as much as possible, as this is where
+                                //the class checks if dist needs to be called.
+        globalDistance = mu.getCurrentDistance();
+        globalDistance *= 0.00328084;
+        if (globalDistance <= 3) {
+            led1 = 1; //replace with turning on motor
+        } else {
+            led1 = 0; //replace with turning off motor
+        }
+        Thread::wait(1000);
+    }
+}
+
+// void led_indicator(void const *args){
+//     while (true) {
+//         led4 = 1;
+//         Thread::wait(1000);
+//     }
+// }
+
+void temphum(void const *argument) {
+    while(!on_off_status) Thread::yield();
+    temp_sensor.measure();
+    double temp = temp_sensor.get_temperature();
+
+    temp = ((175.72 * temp)/65536) - 46.85;
+    temp = (temp * (9.0/5.0)) + 32;
+    double humidity = temp_sensor.get_humidity();
+
+    humidity = ((125.00 * humidity) / 65536) - 6;
+
+    lcd_s.wait();
+    LCD.locate(0,10);
+    LCD.printf("Temp: %f F\n\r",temp);
+
+    LCD.locate(0,11);
+    LCD.printf("Humidity: %f \n\r",humidity);
+    lcd_s.release();
+    Thread::wait(0.5 *1000.0);
+}
+
+void Servo(void const *argument) {
+    for(float p=0; p<50.0; p += 1.0) {
+        myservo = p;
+    }
+}
+
+int main()
+{
+    // LCD.background_color(0x000000);
+    //     LCD.cls();
+
+    Thread t11(temphum);
+    Thread t13(mic_method);
+    Thread t2(lcd_2);
+    Thread t3(bluetooth_on_off);
+    // // Thread t4(shut_down_audio);
+    // // Thread t5(start_up_audio);
+    // Thread t6(read_sensors);
+    // Thread t7(cold_audio);
+    // Thread t8(heat_audio);
+    Thread t9(run_web_server);
+   // LCD.printf("Weather Station");
+    Thread t10(on_off_indicator);
+    Thread t12(Servo);
+    
+    Thread t14(sonar);
+
+    // Testing
+    DigitalOut led2(LED2);
+    while (1) {
+        led2 = !led2;
+        led3 = 1;
+        Thread::wait(500);
+    }
+}
+`
 
 ## Future Ideas for Improvement
 * Additional indicators for snow and other weather patterns for more robustness.

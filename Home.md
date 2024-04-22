@@ -59,7 +59,7 @@ Non-electronics:
 ![4180Schematic drawio](https://github.com/jbulen3/4180FinalProject/assets/117386228/a98e92e0-993a-49af-a3a2-18a24e917f8b)
 
 Connection Table:
-
+(idk how we wired the power and the sonar/temp sensor, so will need to confirm with Michael on this)
 | Mbed  | Microphone | Servo | DACout (Speaker) | Bluetooth | _**Sonar (HC-SR04)**_| LCD | _**Si7021 (Temp. Sensor)**_ | Ethernet |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |------------- |
 | p6  | | | | | trig | | | |

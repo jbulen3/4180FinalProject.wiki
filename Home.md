@@ -55,6 +55,7 @@ Non-electronics:
 
 ## Schematic and Connection Guide
 (remove before finalized: Draw.io link for diagram work - https://drive.google.com/file/d/1dcWIGpflt7vH-qGVqUl4GURK-Xl1aqAE/view?usp=sharing)
+
 ![4180Schematic drawio](https://github.com/jbulen3/4180FinalProject/assets/117386228/a98e92e0-993a-49af-a3a2-18a24e917f8b)
 
 

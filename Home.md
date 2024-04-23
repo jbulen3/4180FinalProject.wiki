@@ -35,6 +35,7 @@ Each of these features allow for the weather station to act in a way that create
 (link for development purposes in case diagram needs to be edited https://drive.google.com/file/d/1wmeO8L7TQ5-ZGdrotMeg_4-daTbhQT4M/view?usp=sharing)
 
 Block Diagram of our project
+
 ![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/bb04bda0-636c-404f-9f62-22516b452ffa)
 
 

@@ -33,6 +33,7 @@ Our idea for the ECE 4180 (Spring 2024) Final Project was to make a Weather Syst
 Each of these features allow for the weather station to act in a way that creates a unique user experience while creating the function of our Weather System Alert Station.
 
 (link for development purposes in case diagram needs to be edited https://drive.google.com/file/d/1wmeO8L7TQ5-ZGdrotMeg_4-daTbhQT4M/view?usp=sharing)
+
 Block Diagram of our project
 ![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/bb04bda0-636c-404f-9f62-22516b452ffa)
 
@@ -508,5 +509,8 @@ int main()
 
 ## Future Ideas for Improvement
 * Additional indicators for snow and other weather patterns for more robustness.
-* More Bluetooth controls for the alert station.
+* Include Bluetooth controls for individual components, like speaker audio or servo activation.
+* Allow for connections with other weather stations for larger area's weather status.
+* Use historic weather data for predictions into the future.
+
 

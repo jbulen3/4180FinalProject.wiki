@@ -32,8 +32,8 @@ Our idea for the ECE 4180 (Spring 2024) Final Project was to make a Weather Syst
 
 Each of these features allow for the weather station to act in a way that creates a unique user experience while creating the function of our Weather System Alert Station.
 
+![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/bb04bda0-636c-404f-9f62-22516b452ffa)
 
-(insert block diagram)
 
 ## Parts List
 Electronics: _**(insert links)**_

@@ -72,7 +72,7 @@ Device Setup:
 
 Connection Table:
 (idk how we wired the power and the sonar/temp sensor, so will need to confirm with Michael on this)
-| Mbed  | Microphone | Servo | DACout (Speaker) | Bluetooth | _**Sonar (HC-SR04)**_| LCD | _**Si7021 (Temp. Sensor)**_ | Ethernet |
+| Mbed  | Microphone | Servo | DACout (Speaker) | Bluetooth | _**Sonar (HC-SR04)**_| LCD | _**Si7021 (Temp./Humidity Sensor)**_ | Ethernet |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |------------- |
 | p6  | | | | | trig | | | |
 | p7  | | | | | echo | | | |

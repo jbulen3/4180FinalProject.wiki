@@ -92,9 +92,9 @@ Connection Table:
 | RD+  | | | | | | | | p7 |
 | RD-  | | | | | | | | p8 | 
 | Gnd  | gnd | gnd | Speaker '-' | gnd, CTS | gnd | gnd | gnd | |
-| _**VU **_(5V) | _**Vin**_ | | | Vin (3.3-16V) | Vcc | | _**idk is it here Vin**_ | |
+| _**VU **_(5V) |  | | | Vin (3.3-16V) | Vcc | | _**idk is it here Vin**_ | |
 | _**Vout **_| | +5V | | | | | | |
-| **_5V _**| | +5V | | | | 5V | | |
+| **_+5V (External)_**| _**Vin**_ | +5V | | | | 5V | | |
 | LED1  | | | | | Sonar Indicator | | | |
 | LED3  | Microphone Indicator | | | | | | | |
 | LED4  | | | | On/Off Status | | | | | 

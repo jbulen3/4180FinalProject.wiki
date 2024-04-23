@@ -69,7 +69,7 @@ Device Setup:
 
 (remove before finalized: Draw.io link for diagram work - https://drive.google.com/file/d/1dcWIGpflt7vH-qGVqUl4GURK-Xl1aqAE/view?usp=sharing)
 
-![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/357e3f87-2520-4f1e-8d50-1f8e8b6bdd02)
+![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/94011770-4d92-441f-9d80-995407169b6e)
 
 Connection Table:
 (idk how we wired the power and the sonar/temp sensor, so will need to confirm with Michael on this)
@@ -93,7 +93,7 @@ Connection Table:
 | RD-  | | | | | | | | p8 | 
 | Gnd  | gnd | gnd | Speaker '-' | gnd, CTS | gnd | gnd | gnd | |
 | _**VU **_(5V) |  | | | Vin (3.3-16V) |  | | _**idk is it here Vin**_ | |
-| _**Vout **_| | +5V | | | | | | |
+| _**Vout **_| |  | | | | | | |
 | **_+5V (External)_**| _**Vin**_ | +5V | | | Vcc | 5V | | |
 | LED1  | | | | | Sonar Indicator | | | |
 | LED3  | Microphone Indicator | | | | | | | |

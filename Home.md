@@ -68,7 +68,7 @@ Device Setup:
 
 (remove before finalized: Draw.io link for diagram work - https://drive.google.com/file/d/1dcWIGpflt7vH-qGVqUl4GURK-Xl1aqAE/view?usp=sharing)
 
-![4180Schematic drawio](https://github.com/jbulen3/4180FinalProject/assets/117386228/a98e92e0-993a-49af-a3a2-18a24e917f8b)
+![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/357e3f87-2520-4f1e-8d50-1f8e8b6bdd02)
 
 Connection Table:
 (idk how we wired the power and the sonar/temp sensor, so will need to confirm with Michael on this)

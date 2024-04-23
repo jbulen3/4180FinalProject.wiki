@@ -40,21 +40,22 @@ Block Diagram of our project
 
 
 ## Parts List
-Electronics: _**(insert links)**_
-* 1 Mbed LPC1768: 
-* 1 LCD Display (uLCD-144G2):
+Electronics:
+* 1 Mbed LPC1768: https://www.sparkfun.com/products/9564
+* 1 LCD Display (uLCD-144G2): https://www.sparkfun.com/products/11377
 * 1 I2C Humidity and Temperature Sensor (Si7021):
-* 1 Speaker:
-* 1 Servo:
-* 1 HC-SR04 Sonar Sensor:
-* 1 Ethernet Interface:
-* 1 Power Supply:
-* Jumper Wires
-* 1-2 Breadboards:
-......
+* 1 Speaker: https://www.sparkfun.com/products/11089
+* 1 Servo: https://www.sparkfun.com/products/11884
+* 1 HC-SR04 Sonar Sensor: https://www.sparkfun.com/products/15569
+* 1 Ethernet Interface: https://www.sparkfun.com/products/13021
+* 1 Ethernet Cable: https://www.sparkfun.com/products/8915
+* 1 Wall Adapter Power Supply: https://www.sparkfun.com/products/8915
+* 1 DC Barrel Power Jack/Connector: https://www.sparkfun.com/products/12748
+* Assorted Jumper Wires: https://www.sparkfun.com/products/124
+* 1 Giant Breadboard: https://www.sparkfun.com/products/12614
 
 Non-electronics:
-* 1 Tiny Umbrella:
+* 1 Tiny Umbrella: https://www.partycity.com/cocktail-umbrella-picks-20ct-409987.html?extcmp=pla%7CGoogle
 * A Curious Mind
 
 ## Schematic and Connection Guide

@@ -477,6 +477,97 @@ int main()
 }
 ```
 
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Weather System Alert Station</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #333E48;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: #008FBE;
+            color: #fff;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        .main {
+            padding: 20px 0;
+        }
+
+        section {
+            width: 90%;
+            background-color: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, .1);
+        }
+
+        .separator {
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class=container>
+            <h1>Weather System Alert Station</h1>
+        </div>
+    </header>
+    <main>
+
+        <section>
+            <div class=container>
+                <h2>Current Weather - <span id="time"></span></h2>
+                <hr class="separator">
+                <div class=current-weather>
+                    <h3>Temperature: %d °C</h3>
+                    <h3>Humidity: %d%</h3>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        // Function to update time
+        function updateTime() {
+            const now = new Date();
+            const timeElement = document.getElementById('time');
+            timeElement.textContent = `${now.toLocaleTimeString()}`;
+        }
+        // Update time every second
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+
+</html>
+```
+
 ## Future Ideas for Improvement
 * Additional indicators for snow and other weather patterns for more robustness.
 * Additional sensors to show user seismic and additional storm information.

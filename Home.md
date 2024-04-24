@@ -17,6 +17,8 @@ Watch the video for our presentation: (insert link)
 
 [Schematic and Connection Guide](#schematic-and-connection-guide)
 
+[Software Development Gantt Chart](#softwre-development-gantt-chart)
+
 [Source Code](#source-code)
 
 [Future-Ideas-for-Improvement](#future-ideas-for-improvement)
@@ -111,7 +113,7 @@ Microphone Indicator: Used to indicate Microphone inputs to determine noise leve
 Sonar Indicator: Used to indicate whether a user is near the System using Sonar. On if yes, off if no.
 
 ## Software Development Gantt Chart
-![gantt chart](https://github.com/jbulen3/4180FinalProject/assets/123829977/460e80d3-e354-4c14-b327-9e1697c63135)
+![gantt chart](https://github.com/jbulen3/4180FinalProject/assets/123829977/7fad36e8-698f-45cd-a875-bd75189437c8)
 
 ## Source Code
 Code from 4/21/2024 at 10:50 pm

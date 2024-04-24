@@ -149,9 +149,9 @@ microphone mymicrophone(p16);
 
 Servo myservo(p21);
 
-AnalogOut DACout(p18);
+// AnalogOut DACout(p18);
 
-wave_player waver(&DACout);
+// wave_player waver(&DACout);
 
 Serial bluemod(p28,p27);
 
@@ -176,7 +176,6 @@ uLCD_4DGL LCD(p13,p14,p15);
 
 Semaphore lcd_s(1); //used to be (2)
 
-// AnalogIn photocell(p20);
 DigitalOut led4(LED4);
 DigitalOut led1(LED1);
 DigitalOut led3(LED3);
@@ -189,19 +188,6 @@ volatile int on_off_status = 1;
 volatile float thunder = 0.0;
 
 void lcd_2(void const *args) {
-    // int i = 0;
-
-    // while (true) {
-    //     lcd_s.wait();
-    //     LCD.locate(0,15);
-    //     LCD.printf("%d", i);
-    //     lcd_s.release();
-
-    //     i++;
-    //     Thread::wait(1000);
-    // }
-    
-    // assuming everything is in Celsius and humidity is a scale from 0-100
     
     while (1) {
         while(!on_off_status) Thread::yield();
@@ -258,23 +244,14 @@ void on_off_indicator(void const *args) {
 
 void mic_method(void const *args) {
     float sample;
-    float average = 0.67/3.3;//initial DC bias level
+    float average = 0.67/3.3;
     while(1) {
         while(!on_off_status) Thread::yield();
         //read in sample value
         sample = mymicrophone;
-        //subtract 0.67V DC bias - but it varies quite a bit after loud or long sounds
-        average = 0.9999*average + 0.0001*sample;//try to slowly auto adjust the DC bias level
+        average = 0.9999*average + 0.0001*sample;
         thunder = int(abs((sample - average)*300.0));
         led3 = thunder;
-        // lcd_s.wait();
-        // LCD.cls();
-        // LCD.locate(3,10);
-        // LCD.set_font(FONT_8X12);
-        // LCD.text_mode(OPAQUE);
-        
-        // LCD.printf("thunder: %f \n\r",thunder);
-        // lcd_s.release();
         Thread::wait((1.0/8000.0)*1000.0);
     }
 }
@@ -288,7 +265,7 @@ void bluetooth_on_off(void const *args) {
         Thread::wait(200);
         while(!bluemod.readable()) Thread::yield();
             lcd_s.wait();
-            //USB.baud(9600); //maybe?
+            //USB.baud(9600); 
             if (bluemod.getc()=='!'){
                 if(bluemod.getc()=='B'){
                     bnum = bluemod.getc();
@@ -301,15 +278,11 @@ void bluetooth_on_off(void const *args) {
                                 USB.putc('1');
                                 float note[6] = {196.00, 261.63, 293.66, 329.63, 329.63, 20.0};
                                 float delay[6] = {.2, .2,.2, .4, .4, .2};
-                                // float note[1] = {20.0};
-                                // float delay[1] = {1.0};
-                                // loops forever while song continues to play to end using interrupts
                                 float end_note[1] = {0};
                                 float end_delay[1] = {0};
                                 song_start = true;
                                 while (song_start) {
                                     SongPlayer mySpeaker(p26);
-                                    // Start song and return once playing starts
                                     mySpeaker.PlaySong(note,delay);
                                     song_start = false;
                                     Thread::wait(1000);
@@ -444,12 +417,6 @@ void sonar(void const *args) {
     }
 }
 
-// void led_indicator(void const *args){
-//     while (true) {
-//         led4 = 1;
-//         Thread::wait(1000);
-//     }
-// }
 
 void temphum(void const *argument) {
     while(!on_off_status) Thread::yield();
@@ -480,18 +447,12 @@ void Servo(void const *argument) {
 
 int main()
 {
-    // LCD.background_color(0x000000);
-    //     LCD.cls();
-
+    
     Thread t11(temphum);
     Thread t13(mic_method);
     Thread t2(lcd_2);
     Thread t3(bluetooth_on_off);
-    // // Thread t4(shut_down_audio);
-    // // Thread t5(start_up_audio);
-    // Thread t6(read_sensors);
-    // Thread t7(cold_audio);
-    // Thread t8(heat_audio);
+    
     Thread t9(run_web_server);
    // LCD.printf("Weather Station");
     Thread t10(on_off_indicator);

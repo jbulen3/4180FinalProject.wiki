@@ -47,6 +47,8 @@ Electronics:
 * 1 Speaker: https://www.sparkfun.com/products/11089
 * 1 Servo: https://www.sparkfun.com/products/11884
 * 1 HC-SR04 Sonar Sensor: https://www.sparkfun.com/products/15569
+* 1 2N3904 Transistor: https://www.digikey.com/en/products/detail/diotec-semiconductor/2N3904/13164701
+* 1 1K Ohm Resistor: https://www.amazon.com/California-JOS-Carbon-Resistor-Tolerance/dp/B0BR66ZN6B/
 * 1 Ethernet Interface: https://www.sparkfun.com/products/13021
 * 1 Ethernet Cable: https://www.sparkfun.com/products/8915
 * 1 Wall Adapter Power Supply: https://www.sparkfun.com/products/8915

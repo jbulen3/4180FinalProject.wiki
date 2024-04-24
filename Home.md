@@ -23,8 +23,9 @@ Watch the video for our presentation: (insert link)
 <a name="project-idea-and-implementation"/>
 <b name="parts-list"/>
 <c name="schematic-and-connection-guide"/>
-<d name="source-code"/>
-<e name="future-ideas-for-improvement"/>
+<d name="software-development-gantt-chart"/>
+<e name="source-code"/>
+<f name="future-ideas-for-improvement"/>
 ## Project Idea and Implementation
 Weather can be uncertain. Knowing the environmental conditions around can tell us how to prepare for hazardous conditions, and that is what this project set out to achieve. 
 
@@ -109,6 +110,8 @@ Microphone Indicator: Used to indicate Microphone inputs to determine noise leve
 
 Sonar Indicator: Used to indicate whether a user is near the System using Sonar. On if yes, off if no.
 
+## Software Development Gantt Chart
+![gantt chart](https://github.com/jbulen3/4180FinalProject/assets/123829977/460e80d3-e354-4c14-b327-9e1697c63135)
 
 ## Source Code
 Code from 4/21/2024 at 10:50 pm

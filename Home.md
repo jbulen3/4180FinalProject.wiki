@@ -472,7 +472,7 @@ int main()
 
 ## Future Ideas for Improvement
 * Additional indicators for snow and other weather patterns for more robustness.
-* Additional sensors to detect seismic and additional storm information.
+* Additional sensors to show user seismic and additional storm information.
 * Include Bluetooth controls for individual components, like speaker audio or servo activation.
 * Allow for connections with other weather stations for larger area's weather status.
 * Use historic weather data for predictions into the future, using the website output for larger weather analysis and more specific warnings.

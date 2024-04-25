@@ -160,20 +160,16 @@ inline microphone::operator float ()
 
 microphone mymicrophone(p16);
 
-Servo myservo(p21);
-
-// AnalogOut DACout(p18);
-
+DigitalOut Digital(p8);
 // wave_player waver(&DACout);
 
 Serial bluemod(p28,p27);
 
 volatile int globalDistance = 0;
-volatile int temp = 0;
-volatile int humidity = 0;
+volatile double temp = 0;
+volatile double humidity = 0;
 
-void dist(int distance)
-{
+void dist(int distance) {
     //put code here to execute when the distance has changed
     distance *= 0.00328084;
     // printf("Distance %d ft\r\n", distance);
@@ -200,53 +196,6 @@ volatile int on_off_status = 1;
 
 volatile float thunder = 0.0;
 
-void lcd_2(void const *args) {
-    
-    while (1) {
-        while(!on_off_status) Thread::yield();
-        lcd_s.wait();
-        LCD.cls();
-        LCD.locate(0,5);
-        LCD.printf("thunder: %f \n\r",thunder);
-        LCD.locate(0,10);
-        LCD.set_font(FONT_8X12);
-        LCD.text_mode(OPAQUE);
-        if (thunder >= 1.5) {
-            LCD.printf(" GO INSIDE!");
-            float note2[6] = {329.63, 196.00, 329.63, 196.00, 329.63, 20.0};
-            float delay2[6] = {.2, .2,.2, .4, .4, .2};
-            
-            // loops forever while song continues to play to end using interrupts
-            float end_note2[1] = {0};
-            float end_delay2[1] = {0};
-            song_start = true;
-            while (song_start) {
-                SongPlayer mySpeaker(p26);
-                // Start song and return once playing starts
-                mySpeaker.PlaySong(note2,delay2);
-                song_start = false;
-                Thread::wait(1000);
-                mySpeaker.PlaySong(end_note2, end_delay2);
-                
-                Thread::wait(1000);
-            }
-        } else if (temp > 25 && humidity > 75) {
-            LCD.printf(" Dress Light and apply antipersperant!");
-        } else if (temp > 25 && humidity < 25) {
-            LCD.printf(" Dress Light and apply chapstick!");
-        } else if (temp > 25) {
-            LCD.printf(" Dress Light!");
-        } else if (temp < 10 && humidity > 75) {
-            LCD.printf(" Put on a jacket and apply antipersperant!");
-        } else if (temp < 10 && humidity < 25) {
-            LCD.printf(" Put on a jacket and apply chapstick!");
-        } else if (temp < 10) {
-            LCD.printf(" Put on a jacket!");
-        }
-        lcd_s.release();
-        Thread::wait(1000);
-    }
-}
 
 void on_off_indicator(void const *args) {
     while (true) {
@@ -300,7 +249,7 @@ void bluetooth_on_off(void const *args) {
                                     song_start = false;
                                     Thread::wait(1000);
                                     mySpeaker.PlaySong(end_note, end_delay);
-                                    
+                                        
                                     Thread::wait(1000);
                                 }
                             }
@@ -309,10 +258,10 @@ void bluetooth_on_off(void const *args) {
                             if(bhit == '1'){
                                 on_off_status = 0;
                                 USB.putc('0');
-                                
+                                    
                                 float note2[6] = {329.63, 329.63, 293.66, 261.63, 196.00, 20.0};
                                 float delay2[6] = {.2, .2,.2, .4, .4, .2};
-                                
+                                    
                                 // loops forever while song continues to play to end using interrupts
                                 float end_note2[1] = {0};
                                 float end_delay2[1] = {0};
@@ -324,7 +273,7 @@ void bluetooth_on_off(void const *args) {
                                     song_start = false;
                                     Thread::wait(1000);
                                     mySpeaker.PlaySong(end_note2, end_delay2);
-                                    
+                                        
                                     Thread::wait(1000);
                                 }
                             }
@@ -351,16 +300,8 @@ void run_web_server(void const *args) {
     // Setup network connection
     printf("Setting up network connection...\n");
     net.init();
-    int status = net.connect();
-    if (status != 0) {
-        while (true) {
-            // led1 = !led1;
-            Thread::wait(250);
-        }
-    } else {
-        printf("IP address = %s\n", net.getIPAddress());
-        // led1 = 1;
-    }
+    net.connect();
+    printf("IP address = %s\n", net.getIPAddress());
 
     // Start TCP web server
     TCPSocketServer server;
@@ -374,33 +315,24 @@ void run_web_server(void const *args) {
         server.accept(client);
         client.set_blocking(false, 1500); // Timeout after 1.5s
         printf("Connection from: %s\n", client.get_address());
-        char buffer[1024];
+        char response [1400];
+
 
         while (true) {
-            int n = client.receive(buffer, sizeof(buffer));
+            int n = client.receive(response, sizeof(response));
             if (n <= 0) {
                 break;
             }
 
             // Terminate received message            
-            buffer[n] = '\0';
+            response[n] = '\0';
 
-            // Formulate response
-            // static char* html = ;
-            static char* respIndex = "HTTP/1.1 200 OK\nConnection: keep-alive\nAccess-Control-Allow-Origin: *\nAccess-Control-Allow-Methods: GET\nAccess-Control-Allow-Headers:accept, content-type\nContent-Length: 15\nContent-Type: text/html; charset=utf-8\n\n<h1>Hello!</h1>\n";
-            static char* respNotFound = "HTTP/1.1 404 Not Found\r\nConnection: keep-alive\r\n\r\n";
+            // Formulate HTTP response
+            snprintf(response, 1400, "HTTP/1.1 200 OK\nConnection: keep-alive\nAccess-Control-Allow-Origin: *\nAccess-Control-Allow-Methods: GET\nAccess-Control-Allow-Headers:accept, content-type\nContent-Length: 1400\nContent-Type: text/html; charset=utf-8\n\n<!doctypehtml><html lang=en><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\"name=viewport><meta content=\"ie=edge\"http-equiv=X-UA-Compatible><title>Weather System Alert Station</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;color:#333e48;background-color:#f5f5f5}.container{width:80%%;margin:0 auto;padding:0 15px}header{background-color:#008fbe;color:#fff;padding:20px 0;margin-bottom:30px}.main{padding:20px 0}section{width:90%%;background-color:#fff;padding:20px;margin-bottom:20px;margin-left:auto;margin-right:auto;border-radius:10px;box-shadow:0 10px 20px rgba(0,0,0,.1)}.separator{margin-top:10px;margin-bottom:10px}</style><header><div class=container><h1>Weather System Alert Station</h1></div></header><main><section><div class=container><h2>Current Weather - <span id=time></span></h2><hr class=separator><div class=current-weather><h3>Temperature: %.2f °F</h3><h3>Humidity: %.2f%%</h3></div></div></section></main><script>function updateTime(){let e=new Date,t=document.getElementById('time');t.textContent=`${e.toLocaleTimeString()}`}setInterval(updateTime,1e3);</script>\n", temp, humidity);
 
-            // If 'GET / ', send HTML. Otherwise send 404 error
-            char* respMsg;
-            if (strstr(buffer, "GET /") != NULL) {
-                respMsg = respIndex;
-            } else {
-                respMsg = respNotFound;
-            }
-
-            int sentN = client.send_all(respMsg, strlen(respMsg));
-            printf("Sent response: %s", respMsg);
-            if (sentN <= 0) {
+            int sent_num = client.send_all(response, strlen(response));
+            printf("Sent response: %s", response);
+            if (sent_num <= 0) {
                 break;
             }
         }
@@ -410,6 +342,7 @@ void run_web_server(void const *args) {
 }
 
 void sonar(void const *args) {
+    
     while(1)
     {
         //while(!on_off_status) Thread::yield();
@@ -422,57 +355,114 @@ void sonar(void const *args) {
         globalDistance = mu.getCurrentDistance();
         globalDistance *= 0.00328084;
         if (globalDistance <= 3) {
+            //lcd_s.wait();
             led1 = 1; //replace with turning on motor
+            Digital = 1;
+            //lcd_s.release();
+            
         } else {
+            //lcd_s.wait();
             led1 = 0; //replace with turning off motor
+            Digital = 0;
+            //lcd_s.release();
         }
         Thread::wait(1000);
     }
 }
 
 
+
 void temphum(void const *argument) {
-    while(!on_off_status) Thread::yield();
-    temp_sensor.measure();
-    double temp = temp_sensor.get_temperature();
+    
+    while (1) {
+        while(!on_off_status) Thread::yield();
+        temp_sensor.measure();
+        temp = temp_sensor.get_temperature();
 
-    temp = ((175.72 * temp)/65536) - 46.85;
-    temp = (temp * (9.0/5.0)) + 32;
-    double humidity = temp_sensor.get_humidity();
+        temp = ((175.72 * temp)/65536) - 46.85;
+        temp = (temp * (9.0/5.0)) + 32;
+        humidity = temp_sensor.get_humidity();
 
-    humidity = ((125.00 * humidity) / 65536) - 6;
+        humidity = ((125.00 * humidity) / 65536) - 6;
+        lcd_s.wait();
+        LCD.cls();
+        //lcd_s.wait();
+        LCD.locate(0,1);
+        LCD.textbackground_color(RED);
+        LCD.printf("WEATHER STATION");
 
-    lcd_s.wait();
-    LCD.locate(0,10);
-    LCD.printf("Temp: %f F\n\r",temp);
+        //lcd_s.wait();
+        LCD.locate(0,2);
+        LCD.textbackground_color(BLUE);
+        LCD.printf("Temp: %5.2f ",temp);
+        LCD.printf("F \n\r");
 
-    LCD.locate(0,11);
-    LCD.printf("Humidity: %f \n\r",humidity);
-    lcd_s.release();
-    Thread::wait(0.5 *1000.0);
-}
+        LCD.locate(0,3);
+        LCD.printf("Humidity: %5.2f ",humidity);
+        LCD.printf("% \n\r");
+        //lcd_s.release();
 
-void Servo(void const *argument) {
-    for(float p=0; p<50.0; p += 1.0) {
-        myservo = p;
+        //Thread::wait(0.5 *1000.0);
+        LCD.locate(0,6);
+        LCD.textbackground_color(BLUE);
+        LCD.printf("Thunder: %5.2f \n\r",thunder);
+            
+        LCD.locate(0,8);
+            
+        if (thunder >= 1.0) {
+            LCD.printf(" GO INSIDE!");
+            float note2[6] = {329.63, 196.00, 329.63, 196.00, 329.63, 20.0};
+            float delay2[6] = {.2, .2,.2, .4, .4, .2};
+            
+            // loops forever while song continues to play to end using interrupts
+            float end_note2[1] = {0};
+            float end_delay2[1] = {0};
+            song_start = true;
+            while (song_start) {
+                SongPlayer mySpeaker(p26);
+                // Start song and return once playing starts
+                mySpeaker.PlaySong(note2,delay2);
+                song_start = false;
+                Thread::wait(1000);
+                mySpeaker.PlaySong(end_note2, end_delay2);
+                
+                Thread::wait(1000);
+            }
+        } else if (temp > 75  && humidity > 100) {
+            LCD.locate(0,10);
+            LCD.printf("Dress Light and   apply antipersperant!");
+        } else if (temp > 75 && humidity < 75) {
+             LCD.locate(0,10);
+            LCD.printf("Dress Light and   apply chapstick!");
+        } else if (temp > 75) {
+             LCD.locate(0,10);
+            LCD.printf("Dress Light!");
+        } else if (temp < 60 && humidity > 100) {
+             LCD.locate(0,10);
+            LCD.printf("Put on a jacket and apply antipersperant!");
+        } else if (temp < 60 && humidity < 75) {
+             LCD.locate(0,10);
+            LCD.printf("Put on a jacket and apply chapstick!");
+        } else if (temp < 60) {
+            LCD.locate(0,10);
+            LCD.printf("Put on a jacket!");
+        }
+        lcd_s.release();
+        Thread::wait(1000);
     }
 }
 
+
 int main()
 {
-    
-    Thread t11(temphum);
-    Thread t13(mic_method);
-    Thread t2(lcd_2);
+    Thread t1(temphum);
+    Thread t2(mic_method);
     Thread t3(bluetooth_on_off);
+    Thread t4(run_web_server);
+    // LCD.printf("Weather Station");
+    Thread t5(on_off_indicator);
+    Thread t6(sonar);
     
-    Thread t9(run_web_server);
-   // LCD.printf("Weather Station");
-    Thread t10(on_off_indicator);
-    Thread t12(Servo);
-    
-    Thread t14(sonar);
-
     // Testing
     DigitalOut led2(LED2);
     while (1) {

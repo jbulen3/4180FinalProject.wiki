@@ -3,10 +3,7 @@ Team Members: Ash Bennett, Jeffrey Bulen, Chris Fitzpatrick, Michael Harrington
 
 Section: B (11:00 AM - 12:15 PM)
 
-Watch the video of our demonstration: (insert link)
-
-Watch the video for our presentation: (insert link)
-
+Watch the demonstration video used for our presentation: https://youtu.be/bTrGZVEWVQo?si=XtpuWW9YQfTjSvzG
 
 (insert image of our project)
 

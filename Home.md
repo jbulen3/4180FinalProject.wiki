@@ -5,7 +5,7 @@ Section: B (11:00 AM - 12:15 PM)
 
 Watch the demonstration video used for our presentation: https://youtu.be/bTrGZVEWVQo?si=XtpuWW9YQfTjSvzG
 
-(insert image of our project)
+![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/7ecde1b4-e2d1-4567-ab79-ca30f715a110)
 
 # Table of Contents  
 [Project Idea and Implementation](#project-idea-and-implementation)
@@ -58,16 +58,16 @@ Electronics:
 
 Non-electronics:
 * 1 Tiny Umbrella: https://www.partycity.com/cocktail-umbrella-picks-20ct-409987.html
-* A Curious Mind
+* A Creative Mind
 
 ## Schematic and Connection Guide
 Device Setup:
 
-(insert image of webpage output reading)
+![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/4efc3b57-4925-4cdb-a055-769d110fa611)
 
-(insert image of full project)
+![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/98b32458-3647-420c-a355-947496cb1876)
 
-(insert image of LCD)
+![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/c04844e7-fe58-4dbd-9b77-641bf0d5ee28)
 
 ![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/0083ad55-7804-4f22-905a-61539d84264c)
 

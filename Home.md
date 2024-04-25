@@ -79,32 +79,35 @@ Device Setup:
 ![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/0083ad55-7804-4f22-905a-61539d84264c)
 
 Connection Table:
-(idk how we wired the power and the sonar/temp sensor, so will need to confirm with Michael on this)
-| Mbed  | Microphone | Servo | Speaker | Bluetooth | _**Sonar (HC-SR04)**_| LCD | _**Si7021 (Temp./Humidity Sensor)**_ | Ethernet | 2N3904 Transistor |
-| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |------------- |------------- |
+| Mbed  | Microphone | DC Motor | Speaker | Bluetooth | Sonar (HC-SR04)| LCD | Si7021 (Temp./Humidity Sensor) | Ethernet | 2N3904 Transistor (Speaker) | 2N3904 Transistor (Motor) | Relay | Diode (1N4148) |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |------------- |------------- | ------------- |------------- |------------- |
 | p6    |       | | | | trig | | | | |
-| p7  | | | | | echo | | | | |
-| p9  | | | | | | | sda | |
-| p10  | | | | | | | scl | | |
-| p13  | | | | | | RX | | | |
-| p14  | | | | | | TX | | | |
-| p15  | | | | | | Reset | | | |
-| p16  | DC | | | | | | | | |
-| p21  | | Pwn Signal Input | | | | | | | |
-| p26 | | |  | | | | | | B |
-| p27  | | | | TXO | | | | | |
-| p28  | | | | RXI | | | | | |
-|  | | | Speaker '-' | | | | | | E |
-| TD+  | | | | | | | | p1 | |
-| TD-  | | | | | | | | p2 | |
-| RD+  | | | | | | | | p7 | |
-| RD-  | | | | | | | | p8 |  |
-| Gnd  | gnd | gnd | | gnd, CTS | gnd | gnd | gnd | | C|
-| _**Vout **_| |  | Speaker '+'| | | | Vin | | |
-| **_+5V (External)_**| _**Vin**_ | +5V | | Vin (3.3-16V) | Vcc | 5V | | | |
-| LED1  | | | | | Sonar Indicator | | | | |
-| LED3  | Microphone Indicator | | | | | | | | |
-| LED4  | | | | On/Off Status | | | | |  |
+| p7  | | | | | echo | | | | | | | |
+| p8  | |  | | | | | | | | B | | |
+| p9  | | | | | | | sda | | | | |
+| p10  | | | | | | | scl | | | | | |
+| p13  | | | | | | RX | | | | | | |
+| p14  | | | | | | TX | | | | | | |
+| p15  | | | | | | Reset | | | | | | |
+| p16  | DC | | | | | | | | | | | |
+| p26 | | |  | | | | | | B | | | |
+| p27  | | | | TXO | | | | | | | | |
+| p28  | | | | RXI | | | | | | | | |
+|  | | Motor + |  | | | | | | |  | Motor +| |
+|  | | |  | | | | | | | E | Coil | |
+|  | | |  | | | | | | | E |  | Input | |
+|  | | |  | | | | | | |  | RAW| Output | |
+|  | | | Speaker '-' | | | | | | E | | | |
+| TD+  | | | | | | | | p1 | | | | |
+| TD-  | | | | | | | | p2 | | | | |
+| RD+  | | | | | | | | p7 | | | | |
+| RD-  | | | | | | | | p8 |  | | | |
+| Gnd  | gnd | Motor -| | gnd, CTS | gnd | gnd | gnd | | C| C | | |
+| Vout| |  | Speaker '+'| | | | Vin | | | | | |
+| +5V (External)| Vin | 5V | | Vin (3.3-16V) | Vcc | 5V | | | | | 5V | |
+| LED1  | | | | | Sonar Indicator | | | | | | | |
+| LED3  | Microphone Indicator | | | | | | | | | | | |
+| LED4  | | | | On/Off Status | | | | |  | | | |
 
 *LED 2 is used to show if the Mbed is running properly by flashing every half second.
 

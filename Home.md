@@ -1,7 +1,7 @@
 # Weather System Alert Station
 Team Members: Ash Bennett, Jeffrey Bulen, Chris Fitzpatrick, Michael Harrington 
 
-Section: B
+Section: B (11:00 AM - 12:15 PM)
 
 Watch the video of our demonstration: (insert link)
 

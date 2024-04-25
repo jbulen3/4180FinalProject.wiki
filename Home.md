@@ -14,7 +14,7 @@ Watch the demonstration video used for our presentation: https://youtu.be/bTrGZV
 
 [Schematic and Connection Guide](#schematic-and-connection-guide)
 
-[Software Development Gantt Chart](#softwre-development-gantt-chart)
+[Software Development Gantt Chart](#software-development-gantt-chart)
 
 [Source Code](#source-code)
 

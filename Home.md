@@ -119,7 +119,6 @@ Sonar Indicator: Used to indicate whether a user is near the System using Sonar.
 ![gantt chart v2](https://github.com/jbulen3/4180FinalProject/assets/123829977/546c5c61-5fd4-4fc2-bc9d-dfc7ed177546)
 
 ## Source Code
-Code from 4/21/2024 at 10:50 pm
 ```c
 #include "mbed.h"
 #include "rtos.h"

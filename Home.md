@@ -104,7 +104,7 @@ Connection Table:
 | RD-  | | | | | | | | p8 |  | | | |
 | Gnd  | gnd | Motor -| | gnd, CTS | gnd | gnd | gnd | | C| C | | |
 | Vout| |  | Speaker '+'| | | | Vin | | | | | |
-| +5V (External)| Vin | 5V | | Vin (3.3-16V) | Vcc | 5V | | | | | 5V | |
+| +5V (External)| Vin | | | Vin (3.3-16V) | Vcc | 5V | | | | | 5V | |
 | LED1  | | | | | Sonar Indicator | | | | | | | |
 | LED3  | Microphone Indicator | | | | | | | | | | | |
 | LED4  | | | | On/Off Status | | | | |  | | | |

@@ -63,7 +63,7 @@ Electronics:
 * 1 Giant Breadboard: https://www.sparkfun.com/products/12614
 
 Non-electronics:
-* 1 Tiny Umbrella: https://www.partycity.com/cocktail-umbrella-picks-20ct-409987.html?extcmp=pla%7CGoogle
+* 1 Tiny Umbrella: https://www.partycity.com/cocktail-umbrella-picks-20ct-409987.html
 * A Curious Mind
 
 ## Schematic and Connection Guide

@@ -39,8 +39,7 @@ Each of these features allow for the weather station to act in a way that create
 
 Block Diagram of our project
 
-![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/bb04bda0-636c-404f-9f62-22516b452ffa)
-
+![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/aa9969fc-fc1f-44cf-980d-6ed67e628334)
 
 ## Parts List
 Electronics:
@@ -77,7 +76,7 @@ Device Setup:
 
 (remove before finalized: Draw.io link for diagram work - https://drive.google.com/file/d/1dcWIGpflt7vH-qGVqUl4GURK-Xl1aqAE/view?usp=sharing)
 
-![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/663ecace-4a6c-4ad7-a124-bcd73cdf6b34)
+![image](https://github.com/jbulen3/4180FinalProject/assets/117386228/0083ad55-7804-4f22-905a-61539d84264c)
 
 Connection Table:
 (idk how we wired the power and the sonar/temp sensor, so will need to confirm with Michael on this)
